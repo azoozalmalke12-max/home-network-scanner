@@ -221,10 +221,15 @@ def main():
     # Stage 5 — HTML dashboard
     report_path = generate_html_report(devices)
     log.info(f"HTML report generated: {report_path}")
+    json_path = os.path.splitext(report_path)[0] + ".json"
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(devices, f, indent=2, ensure_ascii=False)
+    log.info(f"JSON report generated: {json_path}")
 
     # --- Clean output footer ---
     print(bold(green("\n✅ Scan complete")))
     print(grey("   HTML report : ") + report_path)
+    print(grey("   JSON report : ") + json_path)
     print(grey("   Scan log    : ") + LOG_FILE)
     print(grey("   Open the HTML report in your browser to view the dashboard."))
 

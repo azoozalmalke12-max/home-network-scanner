@@ -82,6 +82,7 @@ def update_baseline(devices, path=KNOWN_FILE):
             existing.add(mac)
             added += 1
 
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"known_devices": known}, f, indent=2)
 

@@ -15,7 +15,7 @@ The result is saved to report/report.html.
 import os
 from datetime import datetime
 
-from jinja2 import Template
+from jinja2 import Environment
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT_DIR = os.path.join(PROJECT_ROOT, "report")
@@ -135,7 +135,7 @@ def generate_html_report(devices, output=None):
     known = total - new_count
     total_risks = sum(len(d.get("risks", [])) for d in devices)
 
-    html = Template(TEMPLATE).render(
+    html = Environment(autoescape=True).from_string(TEMPLATE).render(
         timestamp=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         devices=devices,
         total=total,

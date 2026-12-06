@@ -5,3 +5,7 @@ __pycache__/
 logs/*
 report/*.html
 data/known_devices.json
+
+report/*.json
+.pytest_cache/
+data/oui*
